@@ -1,0 +1,24 @@
+(defpoll system_distro :interval "1h" "python3 /home/koshi/.config/widgets/eww/system_monitor/system_stats.py distro")
+(defpoll system_battery :interval "30s" "python3 /home/koshi/.config/widgets/eww/system_monitor/system_stats.py battery")
+(defpoll system_disk :interval "10s" "python3 /home/koshi/.config/widgets/eww/system_monitor/system_stats.py disk")
+(defpoll system_ram :interval "2s" "python3 /home/koshi/.config/widgets/eww/system_monitor/system_stats.py ram")
+(defpoll system_cpu :interval "2s" "python3 /home/koshi/.config/widgets/eww/system_monitor/system_stats.py cpu")
+
+(defwidget system_monitor_widget []
+  (box :class "system-monitor" :orientation "v" :spacing 2
+    (label :class "system-monitor-row" :xalign 0 :text { "Distro:  " + system_distro })
+    (box :class "system-disk-row" :orientation "h" :spacing 10 :valign "center" :halign "start"
+      (label :class "system-disk-label" :xalign 0 :text { "Disk:    " + system_disk + "%" })
+      (progress :class "system-disk-meter" :width 30 :hexpand false :halign "start" :valign "center" :value system_disk))
+    (label :class "system-monitor-row" :xalign 0 :text { "Battery: " + system_battery })
+    (label :class "system-monitor-row" :xalign 0 :text { "RAM:     " + system_ram })
+    (label :class "system-monitor-row" :xalign 0 :text { "CPU:     " + system_cpu })))
+
+(defwindow system_monitor
+  :monitor 0
+  :geometry (geometry :x "60px" :y "75px" :width "380px" :height "180px" :anchor "top left")
+  :stacking "bg"
+  :focusable false
+  :windowtype "desktop"
+  :wm-ignore false
+  (system_monitor_widget))

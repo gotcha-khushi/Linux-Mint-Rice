@@ -1,2 +1,4 @@
 (include "./switcher.yuck")
 (include "./weather.yuck")
+(include "./system_monitor/system_monitor.yuck")
+(include "./calendar/calendar.yuck")

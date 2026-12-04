@@ -1,0 +1,22 @@
+(defpoll calendar_previous :interval "10m" "python3 /home/koshi/.config/widgets/eww/calendar/calendar_data.py previous")
+(defpoll calendar_day :interval "10m" "python3 /home/koshi/.config/widgets/eww/calendar/calendar_data.py day")
+(defpoll calendar_month :interval "10m" "python3 /home/koshi/.config/widgets/eww/calendar/calendar_data.py month")
+(defpoll calendar_next :interval "10m" "python3 /home/koshi/.config/widgets/eww/calendar/calendar_data.py next")
+
+(defwidget weekly_calendar []
+  (box :class "calendar-panel" :orientation "v" :spacing 0
+    (label :class "calendar-days" :xalign 0 :markup calendar_previous)
+    (box :class "calendar-current" :orientation "h" :spacing 8 :valign "center"
+      (label :class "calendar-marker" :xalign 0 :text "|")
+      (label :class "calendar-current-day" :xalign 0 :text calendar_day)
+      (label :class "calendar-month" :xalign 0 :yalign 0.5 :text calendar_month))
+    (label :class "calendar-days" :xalign 0 :markup calendar_next)))
+
+(defwindow calendar_widget
+  :monitor 0
+  :geometry (geometry :x "54px" :y "280px" :width "250px" :height "380px" :anchor "top left")
+  :stacking "bg"
+  :focusable false
+  :windowtype "desktop"
+  :wm-ignore false
+  (weekly_calendar))

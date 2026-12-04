@@ -1,0 +1,36 @@
+.system-monitor {
+  background-color: transparent;
+  padding: 4px;
+}
+
+.system-monitor-row {
+  color: rgba(255, 255, 255, 0.637);
+  font-family: "Bitcount Grid Single Roman", monospace;
+  font-size: 25px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.system-disk-label {
+  color: rgba(255, 255, 255, 0.637);
+  font-family: "Bitcount Grid Single Roman", monospace;
+  font-size: 25px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.system-disk-meter {
+  min-width: 30px;
+}
+
+.system-disk-meter trough {
+  min-width: 90px;
+  min-height: 8px;
+  padding: 1px;
+  border: 1px solid rgba(210, 210, 210, 0.72);
+  border-radius: 0;
+  background-color: rgba(0, 0, 0, 0.2);
+}
+
+.system-disk-meter progress {
+  border-radius: 0;
+  background-color: rgba(220, 218, 205, 0.9);
+}
